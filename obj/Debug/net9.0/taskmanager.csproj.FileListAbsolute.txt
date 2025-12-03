@@ -1,0 +1,14 @@
+C:\Users\Administrator\Desktop\taskmanager\bin\Debug\net9.0\taskmanager.exe
+C:\Users\Administrator\Desktop\taskmanager\bin\Debug\net9.0\taskmanager.deps.json
+C:\Users\Administrator\Desktop\taskmanager\bin\Debug\net9.0\taskmanager.runtimeconfig.json
+C:\Users\Administrator\Desktop\taskmanager\bin\Debug\net9.0\taskmanager.dll
+C:\Users\Administrator\Desktop\taskmanager\bin\Debug\net9.0\taskmanager.pdb
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.dll
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\refint\taskmanager.dll
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.pdb
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\taskmanager.genruntimeconfig.cache
+C:\Users\Administrator\Desktop\taskmanager\obj\Debug\net9.0\ref\taskmanager.dll
