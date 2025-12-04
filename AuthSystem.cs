@@ -1,9 +1,11 @@
 using System;
-using System.IO;
-using System.Threading; // Needed for Thread.Sleep
+using System.IO; // Used for File Handling
+using System.Threading; 
 
 namespace TaskTrackerSystem
 {
+    // Class: User
+    // Purpose: A simple object to store the currently logged-in user's info
     public class User
     {
         public string Username { get; set; }
@@ -11,50 +13,60 @@ namespace TaskTrackerSystem
         public string UserID { get; set; }
     }
 
+    // Class: AuthSystem
+    // Purpose: Manages reading/writing to accounts.txt
     public class AuthSystem
     {
         private const string FILE_PATH = "accounts.txt";
 
+        // Constructor: Creates the file if it doesn't exist
         public AuthSystem()
         {
             if (!File.Exists(FILE_PATH)) File.Create(FILE_PATH).Close();
         }
 
+        // Function: Register
+        // Purpose: Creates a new user account
         public void Register()
         {
-            Console.WriteLine("\n--- REGISTER NEW ACCOUNT ---");
+            Console.WriteLine("\n          --- REGISTER NEW ACCOUNT ---");
             
-            Console.Write("Enter Username: ");
+            Console.Write("          Enter Username: ");
             string user = Console.ReadLine() ?? "";
-            Thread.Sleep(500); // Process input...
+            Thread.Sleep(500); 
 
-            // Validation: Check if taken
+            // Validation: Check if username is taken
             if (CheckIfUserExists(user))
             {
-                Console.WriteLine("Error: Username already taken!");
+                Console.WriteLine("          Error: Username already taken!");
                 return;
             }
 
-            Console.Write("Enter Password: ");
+            Console.Write("          Enter Password: ");
             string pass = Console.ReadLine() ?? "";
-            Thread.Sleep(500); // Process input...
+            Thread.Sleep(500); 
             
+            // Generate a unique ID for the user
             string uid = Guid.NewGuid().ToString().Substring(0, 5);
             string line = $"{user}|{pass}|{uid}\n";
+            
+            // Append to file
             File.AppendAllText(FILE_PATH, line);
             
-            Console.WriteLine("Registration Successful! Please Login.");
+            Console.WriteLine("          Registration Successful! Please Login.");
         }
 
+        // Function: Login
+        // Purpose: Authenticates the user
         public User Login()
         {
-            Console.WriteLine("\n--- LOGIN ---");
+            Console.WriteLine("\n          --- LOGIN ---");
             
-            Console.Write("Username: ");
+            Console.Write("          Username: ");
             string inputUser = Console.ReadLine() ?? "";
-            Thread.Sleep(500); // Simulate "Searching database..."
+            Thread.Sleep(500); 
 
-            // --- VALIDATION STEP 1: DOES ACCOUNT EXIST? ---
+            // Read all accounts to verify username
             string[] lines = File.ReadAllLines(FILE_PATH);
             string foundPassword = null;
             string foundID = null;
@@ -72,24 +84,24 @@ namespace TaskTrackerSystem
                 }
             }
 
+            // Validation: Account does not exist
             if (!userExists)
             {
-                // This is the specific error you wanted
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"Error: The account '{inputUser}' is not created yet.");
+                Console.WriteLine($"          Error: The account '{inputUser}' is not created yet.");
                 Console.ResetColor();
                 return null;
             }
 
-            // --- STEP 2: CHECK PASSWORD ---
-            Console.Write("Password: ");
+            Console.Write("          Password: ");
             string inputPass = Console.ReadLine() ?? "";
-            Thread.Sleep(500); // Simulate "Verifying password..."
+            Thread.Sleep(500); 
 
+            // Validation: Check password
             if (inputPass == foundPassword)
             {
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("Login Successful! Loading data...");
+                Console.WriteLine("          Login Successful! Loading data...");
                 Console.ResetColor();
                 Thread.Sleep(500); 
                 return new User { Username = inputUser, UserID = foundID };
@@ -97,12 +109,14 @@ namespace TaskTrackerSystem
             else
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Error: Incorrect Password.");
+                Console.WriteLine("          Error: Incorrect Password.");
                 Console.ResetColor();
                 return null;
             }
         }
 
+        // Function: CheckIfUserExists
+        // Purpose: Helper method to prevent duplicate usernames
         private bool CheckIfUserExists(string username)
         {
             string[] lines = File.ReadAllLines(FILE_PATH);

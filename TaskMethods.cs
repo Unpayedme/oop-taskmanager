@@ -1,18 +1,20 @@
 namespace TaskTrackerSystem
 {
-    // Partial Class Part 2: Methods
+    // Class: TaskBase (Methods Part)
+    // Purpose: Separates logic from data (Partial Class)
     public abstract partial class TaskBase
     {
-        // Abstract method for Polymorphism
+        // Abstract Method: Forces children to define their type
         public abstract string GetTaskType();
 
-        // Virtual method (can be overridden)
+        // Virtual Method: Can be overridden, formats the display string
         public virtual string GetDisplayInfo()
         {
             return $"[{Status}] {Title} (Due: {Deadline.ToShortDateString()}) - {GetTaskType()}";
         }
 
-        // Format for saving to .txt
+        // Function: ToFileFormat
+        // Purpose: Formats string for .txt saving
         public string ToFileFormat()
         {
             return $"{UserID}|{Title}|{Category}|{Deadline.ToShortDateString()}|{Status}";

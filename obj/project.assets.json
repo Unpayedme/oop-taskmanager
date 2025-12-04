@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Administrator\\Desktop\\taskmanager\\taskmanager.csproj",
+      "projectUniqueName": "C:\\Users\\Administrator\\Desktop\\oop-taskmanager\\taskmanager.csproj",
       "projectName": "taskmanager",
-      "projectPath": "C:\\Users\\Administrator\\Desktop\\taskmanager\\taskmanager.csproj",
+      "projectPath": "C:\\Users\\Administrator\\Desktop\\oop-taskmanager\\taskmanager.csproj",
       "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Administrator\\Desktop\\taskmanager\\obj\\",
+      "outputPath": "C:\\Users\\Administrator\\Desktop\\oop-taskmanager\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config"
